@@ -1,0 +1,245 @@
+# NAIROBI REAL ESTATE MARKET INTELLIGENCE
+## An Exploratory Analysis of Property Prices, Location and Housing Characteristics in Nairobi, Kenya
+
+**Capstone Project Report**
+
+**Project Focus:** Residential Property Selling Prices
+
+**Location:** Nairobi, Kenya
+
+**Tools:** Python, Pandas, NumPy, Matplotlib, Excel, Tableau and GitHub
+
+---
+
+# 1. Introduction
+
+The real estate market plays an important role in Nairobi's economic development, providing opportunities for property buyers, investors, developers and real estate agencies.
+
+However, understanding property prices across different neighbourhoods can be challenging because advertised prices vary depending on location, property size, number of bedrooms and property type.
+
+This project explores advertised residential property selling prices in selected neighbourhoods across Nairobi, Kenya. It uses data analysis and visualisation techniques to identify pricing patterns, compare neighbourhoods and investigate how different property characteristics relate to advertised selling prices.
+
+The project aims to transform property listing data into meaningful insights that can support a better understanding of Nairobi's residential property market.
+
+# 2. Problem Statement
+
+Prospective property buyers and investors may find it difficult to compare property prices across Nairobi because advertised prices differ significantly between neighbourhoods and property characteristics.
+
+Without organised analysis, it can be challenging to identify areas with higher or lower advertised prices, understand price variation and compare different types of residential properties.
+
+This project addresses this problem by analysing available property listing data to identify patterns and relationships that may support more informed property market decisions.
+
+# 3. Project Objectives
+
+The main objective is to explore advertised residential property prices across selected Nairobi neighbourhoods.
+
+Specific objectives are to:
+
+1. Identify neighbourhoods with the highest and lowest average advertised property prices.
+2. Examine variations in advertised property prices across neighbourhoods.
+3. Investigate the relationship between property size and advertised selling price.
+4. Examine how the number of bedrooms relates to advertised property prices.
+5. Compare advertised selling prices across different property types.
+
+# 4. Research Questions
+
+1. Which Nairobi neighbourhoods have the highest and lowest average advertised property prices?
+2. How do advertised property prices vary across different neighbourhoods?
+3. What is the relationship between property size and advertised selling price?
+4. How does the number of bedrooms relate to property prices?
+5. Which property types have the highest advertised selling prices?
+
+# 5. Dataset Description
+
+The project uses a residential property listings dataset obtained from the public GitHub repository:
+
+https://github.com/JoMatata/nairobi-house-prices
+
+The original dataset contained 420 records and 11 columns.
+
+The dataset includes:
+
+- Source
+- Location
+- Address
+- Property type
+- Bedrooms
+- Bathrooms
+- Parking
+- Property size in square feet
+- Advertised selling price in Kenyan shillings
+- Listing URL
+- Listing date
+
+Following duplicate removal, the cleaned dataset contained 418 records.
+
+The dataset covered 15 neighbourhoods and three property categories: apartments, houses and townhouses.
+
+# 6. Methodology
+
+The project followed an exploratory data analysis approach.
+
+### 6.1 Data Collection
+
+The dataset was obtained from a public GitHub repository. Python was used to retrieve the dataset through the GitHub API.
+
+### 6.2 Data Inspection
+
+The dataset was examined to understand its structure, columns, missing values, duplicate records and numerical distributions.
+
+### 6.3 Data Cleaning
+
+The following activities were performed:
+
+- Identified and removed two exact duplicate records.
+- Examined missing values in bedrooms, bathrooms and parking.
+- Converted listing dates into datetime format.
+- Investigated unusually small and large property sizes.
+- Flagged five unusual property-size records for review.
+- Preserved the original dataset and retained missing values where appropriate.
+
+The five flagged size records were excluded from the primary property-size analysis because their measurements could not be verified.
+
+### 6.4 Data Analysis
+
+Python libraries, including Pandas and Matplotlib, were used to group, summarise, compare and visualise the data.
+
+The analysis included averages, medians, listing counts, box plots, bar charts and scatter plots.
+
+### 6.5 Data Visualisation
+
+Five visualisations were created to communicate the findings from the five research questions.
+
+# 7. Data Analysis and Findings
+
+## Research Question 1: Which Nairobi neighbourhoods have the highest and lowest average advertised property prices?
+
+The analysis compared average advertised property prices across 15 neighbourhoods.
+
+The findings showed:
+
+- Lavington recorded the highest average advertised price at KSh 102.8 million, based on 10 listings.
+- Karen followed with KSh 90 million, based on one listing.
+- Lower Kabete recorded the lowest average at KSh 4.515 million, based on two listings.
+- Westlands had the highest number of listings, with 234 records.
+
+**Finding:** Advertised property prices differ considerably across neighbourhoods. However, averages from neighbourhoods with very few listings should be interpreted cautiously.
+
+## Research Question 2: How do advertised property prices vary across different neighbourhoods?
+
+A box plot was used to examine the distribution of advertised property prices across Nairobi neighbourhoods.
+
+The analysis revealed:
+
+- Lavington displayed a wide range of advertised prices, including an unusually high listing around KSh 220 million.
+- Westlands showed several high-priced outliers despite having most listings concentrated at comparatively lower prices.
+- Kilimani and Kileleshwa also displayed price variation.
+- Syokimau showed a relatively tighter distribution of advertised prices.
+
+**Finding:** Advertised property prices vary within neighbourhoods, with some locations displaying wider price distributions than others.
+
+## Research Question 3: What is the relationship between property size and advertised selling price?
+
+A scatter plot was used to examine the relationship between property size and advertised selling price.
+
+The visualisation suggested a positive relationship between property size and advertised selling price.
+
+Generally, larger properties tended to have higher advertised prices. However, properties of similar sizes sometimes had noticeably different advertised prices.
+
+This suggests that property size is not the only factor associated with advertised selling prices. Neighbourhood and other property characteristics may also influence prices.
+
+**Finding:** Property size appears to be positively associated with advertised selling price, although the relationship is not consistent across all listings.
+
+## Research Question 4: How does the number of bedrooms relate to property prices?
+
+The analysis compared advertised selling prices across properties with different bedroom counts.
+
+| Bedrooms | Listings | Average price |
+|---|---:|---:|
+| 1 | 118 | KSh 7.32M |
+| 2 | 149 | KSh 12.75M |
+| 3 | 74 | KSh 21.33M |
+| 4 | 47 | KSh 35.89M |
+| 5 | 21 | KSh 75.38M |
+
+The findings showed an upward trend in average advertised prices as the number of bedrooms increased.
+
+Five-bedroom properties recorded the highest average advertised price, while one-bedroom properties recorded the lowest.
+
+**Finding:** Properties with more bedrooms generally had higher advertised selling prices in the dataset.
+
+## Research Question 5: Which property types have the highest advertised selling prices?
+
+The analysis compared apartments, houses and townhouses.
+
+| Property type | Listings | Average price | Median price |
+|---|---:|---:|---:|
+| Townhouse | 10 | KSh 88.50M | KSh 70M |
+| House | 14 | KSh 61.64M | KSh 35M |
+| Apartment | 394 | KSh 15.05M | KSh 12.5M |
+
+Townhouses recorded the highest average advertised selling price, followed by houses and apartments.
+
+Apartments accounted for the largest proportion of the dataset.
+
+**Finding:** Advertised property prices differ across property types, with townhouses recording the highest average price in this dataset.
+
+# 8. Overall Conclusion
+
+This project explored advertised residential property prices across selected neighbourhoods in Nairobi, Kenya.
+
+The findings revealed considerable differences in advertised property prices across neighbourhoods. Lavington recorded the highest average advertised price at KSh 102.8 million, while Lower Kabete recorded the lowest at KSh 4.515 million.
+
+The neighbourhood analysis also demonstrated that advertised property prices vary within individual locations. Some neighbourhoods displayed wider price distributions and unusually high-priced listings.
+
+The property size analysis suggested a positive relationship between property size and advertised selling price. Similarly, the bedroom analysis showed that properties with more bedrooms generally recorded higher average advertised prices.
+
+The property type analysis revealed that townhouses had the highest average advertised selling price at KSh 88.50 million, followed by houses at KSh 61.64 million and apartments at KSh 15.05 million.
+
+Overall, the project suggests that neighbourhood, property size, bedroom count and property type are important characteristics associated with advertised residential property prices in Nairobi.
+
+The analysis demonstrates how Python and data visualisation can transform property listing data into useful information for prospective buyers, investors, real estate agencies and developers.
+
+# 9. Recommendations
+
+Based on the findings, the following recommendations are proposed:
+
+1. **For prospective buyers:** Compare advertised prices across different neighbourhoods and property types before making purchasing decisions.
+2. **For investors:** Examine neighbourhood price differences and property characteristics when identifying potential investment opportunities.
+3. **For real estate agencies:** Use structured property data and market analysis to support more informed pricing decisions.
+4. **For developers:** Consider location, property size and bedroom configuration when evaluating residential development opportunities.
+5. **For future research:** Expand the dataset to include more neighbourhoods, property listings and verified transaction prices.
+
+# 10. Project Limitations
+
+The project has several limitations:
+
+- The dataset contains only 418 cleaned records.
+- Listing numbers are unevenly distributed across neighbourhoods.
+- Apartments account for most of the available listings.
+- Some neighbourhoods have very small sample sizes.
+- Advertised prices may differ from actual transaction prices.
+- Five unusual property-size records could not be verified and were excluded from the primary size analysis.
+- The dataset represents available listings rather than the entire Nairobi real estate market.
+
+These limitations should be considered when interpreting the findings.
+
+# 11. Tools and Technologies
+
+The following tools were used during the project:
+
+- **Python:** Main programming language for data analysis.
+- **Pandas:** Data cleaning, manipulation and analysis.
+- **NumPy:** Numerical operations.
+- **Matplotlib:** Data visualisation.
+- **Excel:** Data review and organisation.
+- **Tableau:** Planned interactive dashboard development.
+- **GitHub:** Dataset access and project version control.
+
+# 12. Final Project Outcome
+
+The project demonstrates the use of data analytics techniques to investigate advertised residential property prices in Nairobi.
+
+It produced five research analyses and their corresponding visualisations, providing insights into neighbourhood pricing patterns, price variation, property size, bedroom count and property type.
+
+The resulting analysis provides a foundation for further real estate market research and interactive data visualisation.
